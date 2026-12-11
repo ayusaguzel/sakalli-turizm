@@ -3,12 +3,14 @@ export const siteConfig = {
   fullName: "Sakallı Turizm & Taşımacılık",
   description:
     "Personel servisi, fabrika servisi ve turizm taşımacılığında güvenilir çözüm ortağınız.",
-  phone: "0850 123 45 67",
-  phoneHref: "tel:+908501234567",
-  whatsapp: "+90 500 000 00 00",
-  whatsappHref: "https://wa.me/905000000000",
+  phones: [
+    { display: "0553 586 83 82", href: "tel:+905535868382" },
+    { display: "0538 361 20 65", href: "tel:+905383612065" },
+    { display: "0532 175 38 45", href: "tel:+905321753845" },
+  ],
   email: "info@sakalliturizm.com",
-  address: "Örnek Mahallesi, Örnek Caddesi No: 1, Kat: 2, İlçe/İl",
+  address: "Acarlar Mah. Muratdağı Sk. No: 60 İç Kapı No: 1, Turgutlu / Manisa",
+  googleMapsCid: "14776211119705441506",
   workingHours: "Hafta içi 08:00 - 18:00",
   socials: {
     instagram: "https://instagram.com",

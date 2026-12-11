@@ -64,14 +64,16 @@ export default function Footer() {
           </h3>
           <ul className="mt-4 space-y-3 text-sm text-white/60">
             <li>{siteConfig.address}</li>
-            <li>
-              <a
-                href={siteConfig.phoneHref}
-                className="hover:text-brand-red transition-colors"
-              >
-                {siteConfig.phone}
-              </a>
-            </li>
+            {siteConfig.phones.map((phone) => (
+              <li key={phone.href}>
+                <a
+                  href={phone.href}
+                  className="hover:text-brand-red transition-colors"
+                >
+                  {phone.display}
+                </a>
+              </li>
+            ))}
             <li>
               <a
                 href={`mailto:${siteConfig.email}`}

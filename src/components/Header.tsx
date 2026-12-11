@@ -21,11 +21,11 @@ export default function Header() {
       <div className="hidden md:flex items-center justify-end gap-6 bg-brand-black text-white text-sm">
         <div className="container-page flex items-center justify-end gap-6 py-2">
           <a
-            href={siteConfig.phoneHref}
+            href={siteConfig.phones[0].href}
             className="flex items-center gap-2 hover:text-brand-red transition-colors"
           >
             <PhoneIcon />
-            {siteConfig.phone}
+            {siteConfig.phones[0].display}
           </a>
           <a
             href={`mailto:${siteConfig.email}`}
@@ -112,12 +112,15 @@ export default function Header() {
                 </Link>
               );
             })}
-            <a
-              href={siteConfig.phoneHref}
-              className="py-2.5 text-base font-semibold text-brand-black"
-            >
-              {siteConfig.phone}
-            </a>
+            {siteConfig.phones.map((phone) => (
+              <a
+                key={phone.href}
+                href={phone.href}
+                className="py-2.5 text-base font-semibold text-brand-black"
+              >
+                {phone.display}
+              </a>
+            ))}
             <Link
               href="/iletisim"
               className="mt-2 inline-flex items-center justify-center rounded-md bg-brand-red px-5 py-2.5 text-sm font-semibold text-white"

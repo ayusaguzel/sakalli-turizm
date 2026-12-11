@@ -9,28 +9,35 @@ export const metadata: Metadata = {
     "Taşımacılık, servis ve fabrika servisi talepleriniz için bizimle iletişime geçin.",
 };
 
-const contactItems = [
+type ContactEntry = { value: string; href?: string };
+
+const contactItems: {
+  label: string;
+  icon: "phone" | "mail" | "pin" | "clock";
+  entries: ContactEntry[];
+}[] = [
   {
     label: "Telefon",
-    value: siteConfig.phone,
-    href: siteConfig.phoneHref,
-    icon: "phone" as const,
+    icon: "phone",
+    entries: siteConfig.phones.map((phone) => ({
+      value: phone.display,
+      href: phone.href,
+    })),
   },
   {
     label: "E-posta",
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
-    icon: "mail" as const,
+    icon: "mail",
+    entries: [{ value: siteConfig.email, href: `mailto:${siteConfig.email}` }],
   },
   {
     label: "Adres",
-    value: siteConfig.address,
-    icon: "pin" as const,
+    icon: "pin",
+    entries: [{ value: siteConfig.address }],
   },
   {
     label: "Çalışma Saatleri",
-    value: siteConfig.workingHours,
-    icon: "clock" as const,
+    icon: "clock",
+    entries: [{ value: siteConfig.workingHours }],
   },
 ];
 
@@ -67,50 +74,47 @@ export default function IletisimPage() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-black/40">
                       {item.label}
                     </p>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="text-sm font-medium text-brand-black hover:text-brand-red transition-colors"
-                      >
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="text-sm font-medium text-brand-black">
-                        {item.value}
-                      </p>
+                    {item.entries.map((entry) =>
+                      entry.href ? (
+                        <a
+                          key={entry.value}
+                          href={entry.href}
+                          className="block text-sm font-medium text-brand-black hover:text-brand-red transition-colors"
+                        >
+                          {entry.value}
+                        </a>
+                      ) : (
+                        <p
+                          key={entry.value}
+                          className="text-sm font-medium text-brand-black"
+                        >
+                          {entry.value}
+                        </p>
+                      )
                     )}
                   </div>
                 </li>
               ))}
             </ul>
 
-            <div className="relative mt-10 flex aspect-video w-full items-center justify-center overflow-hidden rounded-2xl border border-black/10 bg-brand-black">
-              <div
-                className="absolute inset-0 opacity-20"
-                style={{
-                  backgroundImage:
-                    "repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0px, rgba(255,255,255,0.12) 2px, transparent 2px, transparent 14px)",
-                }}
+            <div className="mt-10 aspect-video w-full overflow-hidden rounded-2xl border border-black/10 bg-black/5">
+              <iframe
+                title={`${siteConfig.name} konum haritası`}
+                src={`https://maps.google.com/maps?cid=${siteConfig.googleMapsCid}&output=embed`}
+                className="h-full w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
-              <div className="relative flex flex-col items-center gap-2 text-center text-white/70">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  className="h-10 w-10 text-brand-red"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z"
-                  />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>
-                <p className="text-sm">Konum haritası yakında eklenecek</p>
-              </div>
             </div>
+            <a
+              href={`https://maps.google.com/?cid=${siteConfig.googleMapsCid}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center text-sm font-semibold text-brand-red hover:text-brand-red-dark transition-colors"
+            >
+              Google Haritalar&apos;da aç / Yol tarifi al →
+            </a>
           </div>
 
           <div className="lg:col-span-3">
